@@ -320,10 +320,14 @@
     bouton.type = "button";
     bouton.className = "bouton-icone " + classe;
     bouton.setAttribute("aria-label", libelle);
-    const i = document.createElement("i");
-    i.className = "fa-solid " + icone;
-    i.setAttribute("aria-hidden", "true");
-    bouton.appendChild(i);
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    const trace = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    trace.setAttribute("d", icone);
+    svg.appendChild(trace);
+    bouton.appendChild(svg);
     return bouton;
   }
 
@@ -336,9 +340,9 @@
       visionneuse.classList.add("sans-transition");
     }
 
-    const fermerBouton = creerBouton("visionneuse__fermer", "Fermer la visionneuse", "fa-xmark");
-    const precedent = creerBouton("visionneuse__nav visionneuse__nav--precedent", "Œuvre précédente", "fa-chevron-left");
-    const suivant = creerBouton("visionneuse__nav visionneuse__nav--suivant", "Œuvre suivante", "fa-chevron-right");
+    const fermerBouton = creerBouton("visionneuse__fermer", "Fermer la visionneuse", "M6 6l12 12M18 6L6 18");
+    const precedent = creerBouton("visionneuse__nav visionneuse__nav--precedent", "Œuvre précédente", "M15 5l-7 7 7 7");
+    const suivant = creerBouton("visionneuse__nav visionneuse__nav--suivant", "Œuvre suivante", "M9 5l7 7-7 7");
 
     const figure = document.createElement("figure");
     figure.className = "visionneuse__figure";
@@ -349,6 +353,7 @@
     auteur = document.createElement("span");
     auteur.className = "visionneuse__auteur";
     date = document.createElement("span");
+    date.className = "visionneuse__date";
     compteur = document.createElement("span");
     compteur.className = "visionneuse__compteur";
     legende.append(auteur, date, compteur);

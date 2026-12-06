@@ -285,6 +285,16 @@ p {
   font-size: 1.5rem;
 }
 
+.bouton-icone svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .bouton-menu {
   margin-right: -10px;
 }
@@ -463,7 +473,6 @@ p {
   background-image: linear-gradient(var(--overlay-hero), var(--overlay-hero)), url("../images/hero-lanternes-800.webp");
   background-position: center;
   background-size: cover;
-  animation: ken-burns 2.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Zoom court : un mouvement trop long empêcherait la page d'être
@@ -1227,6 +1236,7 @@ p {
   /* Accueil desktop : photo en pleine définition */
   .accueil__fond::before {
     background-image: linear-gradient(var(--overlay-hero), var(--overlay-hero)), url("../images/hero-lanternes.webp");
+        animation: ken-burns 2.5s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   .accueil__texte {
