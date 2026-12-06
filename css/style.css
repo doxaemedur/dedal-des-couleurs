@@ -1236,8 +1236,7 @@ p {
   /* Accueil desktop : photo en pleine définition */
   .accueil__fond::before {
     background-image: linear-gradient(var(--overlay-hero), var(--overlay-hero)), url("../images/hero-lanternes.webp");
-        animation: ken-burns 2.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
+    animation: ken-burns 2.5s cubic-bezier(0.16, 1, 0.3, 1) both;  }
 
   .accueil__texte {
     max-width: 720px;
