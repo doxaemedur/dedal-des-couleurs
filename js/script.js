@@ -615,3 +615,29 @@
     });
   });
 })();
+
+
+/* ==========================================================================
+   Plan : la carte n'est chargée qu'à l'approche de la section
+   ========================================================================== */
+(function () {
+  const carte = document.querySelector(".plan__carte");
+
+  if (!carte) {
+    return;
+  }
+
+  if (!("IntersectionObserver" in window)) {
+    carte.src = carte.dataset.src;
+    return;
+  }
+
+  const observateur = new IntersectionObserver(function (entrees) {
+    if (entrees[0].isIntersecting) {
+      carte.src = carte.dataset.src;
+      observateur.disconnect();
+    }
+  }, { rootMargin: "300px" });
+
+  observateur.observe(carte);
+})();
